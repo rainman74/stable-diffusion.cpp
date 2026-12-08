@@ -1,0 +1,55 @@
+@echo off
+setlocal DisableDelayedExpansion
+
+:INIT
+cd /d "%~dp0"
+if not exist "output" md "output"
+
+set "PROMPT=%~1"
+if "%PROMPT%"=="" (
+    set "PROMPT=Stunningly beautiful Latina woman, full body shot, entire body clearly visible from head to toe, standing gracefully on a secluded tropical beach at golden hour, cinematic masterpiece, epic wide angle shot, dramatic volumetric golden sunlight, god rays, soft lens flare, anamorphic bokeh, filmic teal-orange color grading, shot on 35mm film, shallow depth of field, highly detailed, photorealistic, sensual elegant pose, explicit, completely naked, bare breasts visible, natural beauty, wind gently blowing her hair, waves at her feet, masterpiece, best quality, ultra-detailed, 8k"
+)
+
+set "NEGATIVE_PROMPT=%~2"
+if "%NEGATIVE_PROMPT%"=="" (
+    set "NEGATIVE_PROMPT=blurry, lowres, bad anatomy, deformed, extra limbs, mutated hands, ugly, cartoon, anime, painting, plastic skin, overexposed, harsh light, text, watermark, clothes, bikini, censorship, child, young, old, wrinkles, bad proportions"
+)
+
+set "OUTPUT=%~3"
+if "%OUTPUT%"=="" set "OUTPUT=output\%~n0.webm"
+
+set "FRAMES=%~4"
+if "%FRAMES%"=="" set "FRAMES=33"
+
+:MAIN
+echo %~nx0 -^> "%OUTPUT%"
+echo.
+
+sd-cli.exe ^
+  -M vid_gen ^
+  -o "%OUTPUT%" ^
+  --diffusion-model models\LingBot-Video-Dense-1.3B-Q8_0.gguf ^
+  --llm models\Qwen3VL-4B-Instruct-Q4_K_M.gguf ^
+  --vae models\wan2.1_vae.safetensors ^
+  --backend te=cuda0,vae=cuda0,diffusion=cuda0 ^
+  -W 640 ^
+  -H 352 ^
+  --video-frames %FRAMES% ^
+  --fps 24 ^
+  --steps 20 ^
+  --cfg-scale 3.0 ^
+  --sampling-method euler ^
+  --flash-attn on ^
+  --vae-tiling ^
+  --max-vram 0 ^
+  --offload-to-cpu ^
+  -v ^
+  -p "%PROMPT%" ^
+  -n "%NEGATIVE_PROMPT%"
+
+echo.
+echo Done (exit code %errorlevel%): "%OUTPUT%"
+
+:END
+endlocal
+

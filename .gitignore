@@ -27,3 +27,6 @@ preview.png
 CLAUDE.local.md
 .agents/
 .codex/
+
+# local helper, not part of the branch
+/.___PUSH___.cmd

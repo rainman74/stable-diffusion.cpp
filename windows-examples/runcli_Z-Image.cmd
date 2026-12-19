@@ -29,6 +29,7 @@ sd-cli.exe ^
   --diffusion-model models\z_image_turbo-Q8_0.gguf ^
   --llm models\qwen3_4b_f32-q4_0.gguf ^
   --vae models\ae.safetensors ^
+  --lora-model-dir models\loras ^
   --backend te=cpu,vae=cuda0,diffusion=cuda0 ^
   -W 832 ^
   -H 1216 ^

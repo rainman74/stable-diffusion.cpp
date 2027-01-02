@@ -39,6 +39,9 @@ sd-server.exe ^
   --hires-scale 2.0 ^
   --hires-steps 8 ^
   --hires-denoising-strength 0.4 ^
+  --vae-tiling ^
+  --vae-tile-size 1024 ^
+  --vae-tile-overlap 0.5 ^
   --max-vram 6 ^
   --offload-to-cpu ^
   -p "%PROMPT%" ^
